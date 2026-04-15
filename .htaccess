@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# 1. Remove .php extension from URLs (Safe for POST/AJAX)
+# Only redirect GET requests externally to extensionless
+RewriteCond %{REQUEST_METHOD} GET
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.]+)\.php [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# Internal rewrite to .php files
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*?)/?$ $1.php [NC,L]
+
+# 2. Security: Disable Directory Listing
+Options -Indexes
+
+# 3. Handle 404 (Optional)
+# ErrorDocument 404 /user/index.php
